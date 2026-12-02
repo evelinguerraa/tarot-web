@@ -58,19 +58,6 @@ nav a:not(.btn):hover{color:var(--gold)}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
 .reveal.in{opacity:1;transform:none}
 
-/* Guía */
-.quiz{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem 1.6rem;text-align:center}
-.quiz .step{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
-.quiz .q{font-family:var(--serif);font-size:1.7rem;color:var(--gold2);margin-bottom:1.2rem;line-height:1.2}
-.quiz .opts{display:grid;gap:.7rem}
-.quiz .opt{padding:.9rem 1.2rem;border-radius:12px;border:1px solid var(--line);background:#150c2c;color:var(--text);font:inherit;cursor:pointer;transition:.25s}
-.quiz .opt:hover{border-color:var(--gold);background:#2a1858;transform:translateY(-2px)}
-.quiz .result h3{font-size:2rem;margin-bottom:.5rem}
-.quiz .result p{color:var(--muted);margin-bottom:1.2rem}
-.quiz .result .cta-row{margin-bottom:1rem}
-.quiz .link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;margin-top:.8rem}
-.quiz .note{font-size:.8rem;color:var(--muted);margin-top:1rem}
-
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.6rem}
 .cards.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}

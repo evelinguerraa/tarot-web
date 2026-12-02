@@ -28,44 +28,6 @@ menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.class
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ============ Guía para elegir consulta ============ */
-const TOPICS = [
-  ['Una decisión o duda concreta','decision'],
-  ['Amor y relaciones','amor'],
-  ['Mi camino y mis próximos pasos','camino'],
-  ['Mi año que viene','anio'],
-  ['Extraño a un ser querido que partió','duelo'],
-];
-const RESULTS = {
-  decision: ['Tarot express','Una pregunta concreta merece una respuesta clara y breve.'],
-  amor:     ['Consulta de pareja y amor','Un espacio para mirar tus vínculos con calma y sin falsas promesas.'],
-  camino:   ['Lectura de tarot completa','Una mirada amplia sobre amor, trabajo y camino personal.'],
-  anio:     ['Lectura anual','Un mapa de los próximos meses para que los recibas con más claridad.'],
-  duelo:    ['Sesión de mediumnidad','Un momento de respeto y contención para quien extraña a alguien que partió.'],
-};
-const quiz = document.getElementById('quiz');
-let topic = null;
-function quizStep1() {
-  topic = null;
-  quiz.innerHTML = '<p class="step">Una pregunta</p><p class="q">¿Qué te trae por aquí?</p><div class="opts"></div>';
-  const box = quiz.querySelector('.opts');
-  TOPICS.forEach(([label, key]) => {
-    const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
-    b.onclick = () => quizResult(key);
-    box.appendChild(b);
-  });
-}
-function quizResult(key) {
-  const [name, why] = RESULTS[key];
-  quiz.innerHTML = `<div class="result"><p class="step">Te recomiendo</p><h3>${name}</h3><p>${why}</p>
-    <div class="cta-row"><a href="#reservar" class="btn" id="q-book">Reservar esta consulta</a></div>
-    <button class="link" id="q-again">Volver a empezar</button>
-    <p class="note">Esta guía solo te orienta para elegir un servicio. No es una lectura ni una predicción.</p></div>`;
-  document.getElementById('q-book').onclick = () => { document.getElementById('f-service').value = name; };
-  document.getElementById('q-again').onclick = quizStep1;
-}
-quizStep1();
-
 /* ============ Elegir servicio desde las tarjetas ============ */
 document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
   document.getElementById('f-service').value = a.dataset.service;
