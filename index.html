@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot y Mediumnidad · Lecturas con claridad y respeto</title>
+<meta name="description" content="Lecturas de tarot y mediumnidad online y presenciales. Orientación con claridad, respeto y calidez. Reserva tu consulta por WhatsApp.">
+<meta name="theme-color" content="#120a24">
+<meta property="og:title" content="Tarot y Mediumnidad">
+<meta property="og:description" content="Lecturas de tarot y mediumnidad con claridad, respeto y calidez.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a href="#inicio" class="logo" data-cfg="nombre">Nombre de la Tarotista</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#carta">Carta del día</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Cómo funciona</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#testimonios">Opiniones</a>
+    <a href="#faq">Preguntas</a>
+    <a href="#reservar" class="btn btn-small">Reservar</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <p class="eyebrow">Tarot · Mediumnidad · Orientación espiritual</p>
+    <h1>Claridad para tu camino,<br><em>respuestas con alma</em></h1>
+    <p class="lead">Lecturas honestas, cálidas y respetuosas. Un espacio seguro para mirar lo que sientes, entender lo que vives y decidir con más paz.</p>
+    <div class="cta-row">
+      <a href="#reservar" class="btn">Reservar mi consulta</a>
+      <a href="#carta" class="btn btn-ghost">Descubrir mi carta del día</a>
+    </div>
+    <ul class="trust">
+      <li>✦ Online y presencial</li>
+      <li>✦ Confidencialidad total</li>
+      <li>✦ Sin juicios</li>
+    </ul>
+  </div>
+  <div class="moon" aria-hidden="true"></div>
+  <a href="#carta" class="scroll-hint" aria-label="Bajar">⌄</a>
+</section>
+
+<section class="section" id="carta">
+  <div class="wrap center reveal">
+    <p class="eyebrow">Un regalo para ti</p>
+    <h2>Tu carta del día</h2>
+    <p class="sub">Respira hondo, piensa en lo que necesitas saber hoy y elige una de las tres cartas.</p>
+    <div class="spread" id="spread" role="group" aria-label="Elige una carta"></div>
+    <div class="reading" id="reading" aria-live="polite"></div>
+    <button class="btn btn-ghost hidden" id="again">Barajar de nuevo</button>
+  </div>
+</section>
+
+<section class="section alt" id="servicios">
+  <div class="wrap reveal">
+    <p class="eyebrow center">Lecturas</p>
+    <h2 class="center">Servicios</h2>
+    <p class="sub center">Elige la consulta que mejor acompañe tu momento. Los precios y duraciones son de ejemplo y se ajustan a los reales.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">☾</div>
+        <h3>Tarot express</h3>
+        <p>Una pregunta concreta, una respuesta clara. Ideal para decisiones puntuales.</p>
+        <p class="meta">20 min · <strong>$00</strong></p>
+        <a href="#reservar" class="btn btn-small" data-service="Tarot express">Elegir</a>
+      </article>
+      <article class="card featured">
+        <span class="badge">Más elegida</span>
+        <div class="icon">✦</div>
+        <h3>Lectura de tarot completa</h3>
+        <p>Amor, trabajo, dinero y camino personal. Una mirada profunda con consejos para actuar.</p>
+        <p class="meta">45 min · <strong>$00</strong></p>
+        <a href="#reservar" class="btn btn-small" data-service="Lectura de tarot completa">Elegir</a>
+      </article>
+      <article class="card">
+        <div class="icon">❂</div>
+        <h3>Sesión de mediumnidad</h3>
+        <p>Conexión con seres queridos que partieron: mensajes de paz, cierre y consuelo.</p>
+        <p class="meta">60 min · <strong>$00</strong></p>
+        <a href="#reservar" class="btn btn-small" data-service="Sesión de mediumnidad">Elegir</a>
+      </article>
+      <article class="card">
+        <div class="icon">☼</div>
+        <h3>Consulta de pareja y amor</h3>
+        <p>Claridad sobre vínculos, rupturas y nuevos comienzos, sin falsas promesas.</p>
+        <p class="meta">40 min · <strong>$00</strong></p>
+        <a href="#reservar" class="btn btn-small" data-service="Consulta de pareja y amor">Elegir</a>
+      </article>
+      <article class="card">
+        <div class="icon">✧</div>
+        <h3>Lectura anual</h3>
+        <p>Un mapa de los doce meses que vienen: oportunidades, desafíos y momentos clave.</p>
+        <p class="meta">60 min · <strong>$00</strong></p>
+        <a href="#reservar" class="btn btn-small" data-service="Lectura anual">Elegir</a>
+      </article>
+      <article class="card">
+        <div class="icon">♡</div>
+        <h3>Lectura por audio</h3>
+        <p>Envías tu consulta y recibes un audio con tu lectura para escuchar cuando quieras.</p>
+        <p class="meta">Entrega en 48 h · <strong>$00</strong></p>
+        <a href="#reservar" class="btn btn-small" data-service="Lectura por audio">Elegir</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proceso">
+  <div class="wrap reveal">
+    <p class="eyebrow center">Simple y cercano</p>
+    <h2 class="center">Cómo funciona</h2>
+    <ol class="steps">
+      <li><span>1</span><h3>Reservas</h3><p>Eliges tu servicio y un horario. Me llega tu mensaje por WhatsApp.</p></li>
+      <li><span>2</span><h3>Confirmamos</h3><p>Te respondo, acordamos la forma de pago y te preparo para la sesión.</p></li>
+      <li><span>3</span><h3>Nos conectamos</h3><p>Por videollamada, llamada, audio o en persona. Tú preguntas, yo te acompaño.</p></li>
+      <li><span>4</span><h3>Te quedas con claridad</h3><p>Recibes ideas concretas y, si quieres, un resumen de la lectura.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt" id="sobre-mi">
+  <div class="wrap about reveal">
+    <div class="portrait" aria-label="Foto de la tarotista">
+      <div class="frame"><span>Aquí irá<br>tu foto</span></div>
+    </div>
+    <div>
+      <p class="eyebrow">Quién soy</p>
+      <h2>Mucho gusto, soy <span data-cfg="nombre">Nombre</span></h2>
+      <p>Aquí va la historia real de la tarotista: cómo descubrió su don, cuántos años lleva acompañando personas y qué la mueve a hacerlo.</p>
+      <p>Mi forma de trabajar es cercana y sincera: no te digo lo que quieres oír, te digo lo que las cartas y los mensajes me muestran, con cuidado y respeto por tu proceso.</p>
+      <ul class="ticks">
+        <li>X años de experiencia</li>
+        <li>Más de X consultas realizadas</li>
+        <li>Formación y trayectoria (completar)</li>
+      </ul>
+      <a href="#reservar" class="btn">Quiero consultar</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonios">
+  <div class="wrap reveal">
+    <p class="eyebrow center">Lo que dicen</p>
+    <h2 class="center">Opiniones de consultantes</h2>
+    <div class="cards three">
+      <figure class="quote"><blockquote>Aquí irá un testimonio real, con permiso de la persona.</blockquote><figcaption>— Nombre, ciudad</figcaption></figure>
+      <figure class="quote"><blockquote>Aquí irá un testimonio real, con permiso de la persona.</blockquote><figcaption>— Nombre, ciudad</figcaption></figure>
+      <figure class="quote"><blockquote>Aquí irá un testimonio real, con permiso de la persona.</blockquote><figcaption>— Nombre, ciudad</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow center">Dudas frecuentes</p>
+    <h2 class="center">Preguntas</h2>
+    <details><summary>¿Cómo es una consulta online?</summary><p>Nos conectamos por videollamada, llamada o audios de WhatsApp, según prefieras. Solo necesitas un lugar tranquilo y tu pregunta o intención.</p></details>
+    <details><summary>¿Las cartas predicen el futuro de forma exacta?</summary><p>El tarot muestra tendencias y energías del momento. El futuro se construye con tus decisiones; la lectura te da claridad para tomarlas.</p></details>
+    <details><summary>¿Qué pasa en una sesión de mediumnidad?</summary><p>Intento transmitir mensajes de seres queridos que ya no están. No puedo garantizar quién se comunica ni qué dirá; trabajo con respeto y sin crear falsas expectativas.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>Se acuerda al reservar: transferencia, billetera virtual u otros medios. (Completar con los medios reales.)</p></details>
+    <details><summary>¿Puedo reprogramar mi turno?</summary><p>Sí, avisando con al menos 24 horas de anticipación. (Ajustar a la política real.)</p></details>
+    <details><summary>¿Mi consulta es confidencial?</summary><p>Totalmente. Lo que compartes queda entre nosotras y no se divulga.</p></details>
+  </div>
+</section>
+
+<section class="section" id="reservar">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow center">Da el primer paso</p>
+    <h2 class="center">Reserva tu consulta</h2>
+    <p class="sub center">Completa los datos y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+    <form id="booking" class="form" novalidate>
+      <label>Tu nombre
+        <input type="text" id="f-name" required autocomplete="name" placeholder="¿Cómo te llamas?">
+      </label>
+      <label>Servicio
+        <select id="f-service" required>
+          <option value="">Elige una opción</option>
+          <option>Tarot express</option>
+          <option>Lectura de tarot completa</option>
+          <option>Sesión de mediumnidad</option>
+          <option>Consulta de pareja y amor</option>
+          <option>Lectura anual</option>
+          <option>Lectura por audio</option>
+        </select>
+      </label>
+      <label>Modalidad
+        <select id="f-mode">
+          <option>Videollamada</option>
+          <option>Llamada</option>
+          <option>Audios por WhatsApp</option>
+          <option>Presencial</option>
+        </select>
+      </label>
+      <label>Día y horario preferido
+        <input type="text" id="f-when" placeholder="Ej: martes por la tarde">
+      </label>
+      <label>Cuéntame brevemente qué te preocupa (opcional)
+        <textarea id="f-msg" rows="3" placeholder="Solo lo que quieras compartir"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" id="f-age" required> Soy mayor de 18 años y entiendo que la consulta es orientación espiritual.</label>
+      <p class="error" id="f-error" role="alert"></p>
+      <button class="btn" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p class="logo" data-cfg="nombre">Nombre de la Tarotista</p>
+  <p class="social">
+    <a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a> ·
+    <a href="#" data-link="tiktok" target="_blank" rel="noopener">TikTok</a> ·
+    <a href="#" data-link="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+  </p>
+  <p class="legal">Los servicios de tarot y mediumnidad tienen fines de orientación, espiritualidad y entretenimiento, para mayores de 18 años. No reemplazan el consejo médico, psicológico, legal ni financiero profesional, y no se garantizan resultados.</p>
+  <p class="legal">© <span id="year"></span> · Todos los derechos reservados.</p>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.3L4 29l8-1.9c1.8 1 3.9 1.5 6 1.5 6.600 0 12-5.300 12-11.900S22.600 3 16 3zm0 21.600c-1.900 0-3.700-.5-5.300-1.500l-.4-.2-4.100 1 1.100-4-.3-.4a9.600 9.600 0 0 1-1.500-5.200C5.500 9.700 10.200 5.200 16 5.200s10.500 4.500 10.500 9.900-4.700 9.500-10.500 9.500zm5.800-7.100c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 1.900.8 2.700.9 3.600.7.600-.1 1.900-.8 2.100-1.500.3-.7.300-1.400.2-1.500l-.5-.3z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
