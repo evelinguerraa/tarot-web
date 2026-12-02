@@ -6,32 +6,6 @@ const CONFIG = {
   tiktok: 'https://tiktok.com/',
 };
 
-/* ============ Cartas (Arcanos Mayores) ============ */
-const ARCANOS = [
-  ['0','El Loco','☀','Un nuevo comienzo te llama. Confía, da el paso aunque no veas todo el camino.'],
-  ['I','El Mago','✦','Tienes los recursos que necesitas. Hoy es buen día para pasar de la idea a la acción.'],
-  ['II','La Sacerdotisa','☾','Escucha tu intuición y el silencio. La respuesta ya está dentro de ti.'],
-  ['III','La Emperatriz','❀','Abundancia, creatividad y cuidado. Nutre lo que quieres que crezca.'],
-  ['IV','El Emperador','♜','Orden, estructura y límites sanos. Pon bases firmes antes de avanzar.'],
-  ['V','El Hierofante','☩','Busca consejo en quien sabe y en tus valores. Aprender te da paz hoy.'],
-  ['VI','Los Enamorados','♡','Una elección del corazón. Sé coherente entre lo que sientes y lo que haces.'],
-  ['VII','El Carro','➤','Determinación y avance. Dirige tus energías hacia una sola meta.'],
-  ['VIII','La Fuerza','∞','La verdadera fuerza es la calma. Con paciencia y ternura lograrás más.'],
-  ['IX','El Ermitaño','☆','Un momento para ir hacia adentro. La pausa te trae claridad.'],
-  ['X','La Rueda de la Fortuna','☸','Las cosas cambian y un ciclo se mueve a tu favor. Mantente flexible.'],
-  ['XI','La Justicia','⚖','Equilibrio y verdad. Lo que siembras con honestidad vuelve a ti.'],
-  ['XII','El Colgado','⚓','Mira desde otro ángulo. Soltar el control abre una nueva comprensión.'],
-  ['XIII','La Muerte','❖','Algo termina para que algo mejor nazca. Transformación, no pérdida.'],
-  ['XIV','La Templanza','≈','Armonía y medida. Busca el punto medio y avanza sin prisa.'],
-  ['XV','El Diablo','⛓','Revisa lo que te ata: hábitos, miedos o vínculos. Reconocerlo ya te libera.'],
-  ['XVI','La Torre','⚡','Una sacudida derriba lo que no era sólido. Después viene espacio para reconstruir mejor.'],
-  ['XVII','La Estrella','★','Esperanza y sanación. Vienen días más luminosos, sigue confiando.'],
-  ['XVIII','La Luna','☽','No todo es lo que parece. Atiende tus sueños y no decidas desde el miedo.'],
-  ['XIX','El Sol','☼','Alegría, vitalidad y éxito. Permítete disfrutar y brillar.'],
-  ['XX','El Juicio','♬','Un llamado a renacer. Es momento de perdonar y responder a tu propósito.'],
-  ['XXI','El Mundo','◍','Cierre de un ciclo con logro y plenitud. Celebra lo recorrido.'],
-];
-
 /* ============ Textos y enlaces desde CONFIG ============ */
 document.querySelectorAll('[data-cfg]').forEach(el => el.textContent = CONFIG[el.dataset.cfg]);
 const waBase = `https://wa.me/${CONFIG.whatsapp}`;
@@ -54,30 +28,54 @@ menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.class
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ============ Carta del día ============ */
-const spread = document.getElementById('spread'), reading = document.getElementById('reading'), again = document.getElementById('again');
-function deal() {
-  spread.innerHTML = ''; reading.innerHTML = ''; again.classList.add('hidden');
-  const deck = [...ARCANOS].sort(() => Math.random() - .5).slice(0, 3);
-  deck.forEach((c, i) => {
-    const b = document.createElement('button');
-    b.className = 'tcard'; b.setAttribute('aria-label', `Carta ${i + 1}, boca abajo`);
-    b.innerHTML = `<span class="face back">✦</span>
-      <span class="face front"><span class="num">${c[0]}</span><span class="sym">${c[2]}</span><span class="nm">${c[1]}</span></span>`;
-    b.addEventListener('click', () => {
-      spread.querySelectorAll('.tcard').forEach(t => { if (t !== b) t.classList.add('dim'); });
-      b.classList.add('flipped');
-      setTimeout(() => {
-        reading.innerHTML = `<div class="box"><h3>${c[1]}</h3><p>${c[3]}</p>
-          <small>Mensaje de orientación general. Para una lectura personal sobre tu situación, <a href="#reservar" style="color:var(--gold);text-decoration:underline">reserva una consulta</a>.</small></div>`;
-        again.classList.remove('hidden');
-      }, 700);
-    }, {once:true});
-    spread.appendChild(b);
+/* ============ Guía para elegir consulta ============ */
+const TOPICS = [
+  ['Una decisión o duda concreta','decision'],
+  ['Amor y relaciones','amor'],
+  ['Mi camino y mis próximos pasos','camino'],
+  ['Mi año que viene','anio'],
+  ['Extraño a un ser querido que partió','duelo'],
+];
+const RESULTS = {
+  decision: ['Tarot express','Una pregunta concreta merece una respuesta clara y breve.'],
+  amor:     ['Consulta de pareja y amor','Un espacio para mirar tus vínculos con calma y sin falsas promesas.'],
+  camino:   ['Lectura de tarot completa','Una mirada amplia sobre amor, trabajo y camino personal.'],
+  anio:     ['Lectura anual','Un mapa de los próximos meses para que los recibas con más claridad.'],
+  duelo:    ['Sesión de mediumnidad','Un momento de respeto y contención para quien extraña a alguien que partió.'],
+  audio:    ['Lectura por audio','Envías tu consulta y recibes tu lectura en audio, para escuchar a tu ritmo.'],
+};
+const quiz = document.getElementById('quiz');
+let topic = null;
+function quizStep1() {
+  topic = null;
+  quiz.innerHTML = '<p class="step">Pregunta 1 de 2</p><p class="q">¿Qué te trae por aquí?</p><div class="opts"></div>';
+  const box = quiz.querySelector('.opts');
+  TOPICS.forEach(([label, key]) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
+    b.onclick = () => { topic = key; key === 'duelo' ? quizResult('duelo') : quizStep2(); };
+    box.appendChild(b);
   });
 }
-again.addEventListener('click', deal);
-deal();
+function quizStep2() {
+  quiz.innerHTML = '<p class="step">Pregunta 2 de 2</p><p class="q">¿Cómo prefieres recibir tu consulta?</p><div class="opts"></div><button class="link" id="q-back">← Volver</button>';
+  const box = quiz.querySelector('.opts');
+  [['En vivo, conversando','vivo'],['Por audio, a mi ritmo','audio']].forEach(([label, mode]) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
+    b.onclick = () => quizResult(mode === 'audio' ? 'audio' : topic);
+    box.appendChild(b);
+  });
+  document.getElementById('q-back').onclick = quizStep1;
+}
+function quizResult(key) {
+  const [name, why] = RESULTS[key];
+  quiz.innerHTML = `<div class="result"><p class="step">Te recomiendo</p><h3>${name}</h3><p>${why}</p>
+    <div class="cta-row"><a href="#reservar" class="btn" id="q-book">Reservar esta consulta</a></div>
+    <button class="link" id="q-again">Volver a empezar</button>
+    <p class="note">Esta guía solo te orienta para elegir un servicio. No es una lectura ni una predicción.</p></div>`;
+  document.getElementById('q-book').onclick = () => { document.getElementById('f-service').value = name; };
+  document.getElementById('q-again').onclick = quizStep1;
+}
+quizStep1();
 
 /* ============ Elegir servicio desde las tarjetas ============ */
 document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
