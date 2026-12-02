@@ -1,6 +1,6 @@
 /* ============ CONFIGURACIÓN (editar con los datos reales) ============ */
 const CONFIG = {
-  nombre: 'Nombre de la Tarotista',
+  nombre: 'Adriana Feroglio',
   whatsapp: '5490000000000',          // código de país + número, sin + ni espacios
   instagram: 'https://instagram.com/',
   tiktok: 'https://tiktok.com/',
@@ -102,7 +102,7 @@ document.getElementById('booking').addEventListener('submit', e => {
 /* ============ Cielo estrellado ============ */
 (function () {
   const c = document.getElementById('stars'), x = c.getContext('2d');
-  let w, h, stars;
+  let w, h, stars, shoot = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size() {
     w = c.width = innerWidth; h = c.height = innerHeight;
@@ -119,7 +119,29 @@ document.getElementById('booking').addEventListener('submit', e => {
       x.fillStyle = '#f4dba3';
       x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.28); x.fill();
     });
-    if (!reduce) requestAnimationFrame(draw);
+    if (!reduce) {
+      if (!shoot && Math.random() < .004) shoot = {x: Math.random() * w * .8, y: Math.random() * h * .4, vx: 6 + Math.random() * 4, vy: 3 + Math.random() * 2, l: 1};
+      if (shoot) {
+        x.globalAlpha = shoot.l; x.strokeStyle = '#f4dba3'; x.lineWidth = 1.6;
+        x.beginPath(); x.moveTo(shoot.x, shoot.y); x.lineTo(shoot.x - shoot.vx * 9, shoot.y - shoot.vy * 9); x.stroke();
+        shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.l -= .012;
+        if (shoot.l <= 0) shoot = null;
+      }
+      requestAnimationFrame(draw);
+    }
   }
   addEventListener('resize', size); size(); draw();
 })();
+
+/* ============ Brillos que siguen al mouse ============ */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let last = 0;
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const t = performance.now(); if (t - last < 60) return; last = t;
+    const s = document.createElement('span'); s.className = 'spark';
+    s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+    s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  }, {passive: true});
+}

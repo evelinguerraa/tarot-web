@@ -76,7 +76,8 @@ nav a:not(.btn):hover{color:var(--gold)}
 .cards.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2rem 1.8rem;display:flex;flex-direction:column;gap:.4rem;position:relative;transition:transform .3s,border-color .3s,box-shadow .3s}
 .card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.4)}
-.card .icon{font-size:2.2rem;color:var(--gold)}
+.card .icon{color:var(--gold);width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#3a2578,transparent 70%);margin-bottom:.4rem;transition:transform .5s}
+.card:hover .icon{transform:rotate(12deg) scale(1.12)}
 .card p{color:var(--muted);flex:1}
 .card .meta{color:var(--text);flex:0;margin:.6rem 0 1rem}
 .card .meta strong{color:var(--gold2);font-weight:500}
@@ -146,3 +147,33 @@ details p{margin-top:.7rem;color:var(--muted)}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* ===== Ilustraciones y onda extra ===== */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;background:#6a3fd1;top:-12vw;left:-10vw}
+.aurora i:nth-child(2){width:38vw;height:38vw;background:#b9438f;bottom:-10vw;right:-8vw;animation-delay:-8s;opacity:.22}
+.aurora i:nth-child(3){width:30vw;height:30vw;background:#c9973b;top:40%;left:40%;animation-delay:-14s;opacity:.12}
+@keyframes drift{to{transform:translate(8vw,6vw) scale(1.2)}}
+.mandala{position:absolute;left:50%;top:50%;width:min(130vw,820px);aspect-ratio:1;margin:calc(min(130vw,820px)/-2) 0 0 calc(min(130vw,820px)/-2);opacity:.3;animation:spin 140s linear infinite;pointer-events:none}
+.mandala svg{width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ball{position:absolute;left:6%;bottom:10%;width:clamp(100px,12vw,180px);animation:float 7s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(139,107,217,.6))}
+.ball svg{width:100%;height:auto;display:block}
+.moon{z-index:1}
+.divider{display:flex;align-items:center;gap:1rem;max-width:520px;margin:0 auto;padding:0 6vw}
+.divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero h1{text-shadow:0 0 40px rgba(139,107,217,.6)}
+.hero h1 em{background:linear-gradient(90deg,var(--gold),#fff3cf,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.portrait{position:relative}
+.portrait::before{content:"";position:absolute;inset:-16px;border-radius:220px 220px 30px 30px;background:linear-gradient(160deg,var(--gold),transparent 40%,var(--violet));filter:blur(22px);opacity:.5;animation:glow 5s ease-in-out infinite alternate}
+.portrait .frame{position:relative}
+.portrait::after{content:"✦";position:absolute;top:6%;right:-6%;color:var(--gold);font-size:1.8rem;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.25}to{opacity:.8}}
+.steps span{box-shadow:0 0 24px rgba(226,190,120,.25)}
+.spark{position:fixed;z-index:70;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff6dc,#e2be78 60%,transparent 70%);animation:spark .9s ease-out forwards}
+@keyframes spark{to{opacity:0;transform:translate(var(--dx),28px) scale(.2)}}
+@media(max-width:860px){.ball{display:none}.mandala{opacity:.22}}
+.moon{-webkit-mask:radial-gradient(circle at 70% 45%,transparent 52%,#000 53%);mask:radial-gradient(circle at 70% 45%,transparent 52%,#000 53%)}
+.moon::after{display:none}
