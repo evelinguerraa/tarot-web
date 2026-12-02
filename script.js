@@ -50,34 +50,50 @@ document.getElementById('booking').addEventListener('submit', e => {
   window.open(`${waBase}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
 });
 
-/* ============ Cielo estrellado ============ */
+/* ============ Cielo estrellado + lluvia de estrellas ============ */
 (function () {
   const c = document.getElementById('stars'), x = c.getContext('2d');
-  let w, h, stars, shoot = null;
+  let w, h, stars, glitter, meteors = [];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TINTS = ['#fff3cf', '#ffffff', '#ffd6f0', '#cfe0ff', '#ffe08a'];
+  function newGlitter(init) {
+    return {x: Math.random() * w, y: init ? Math.random() * h : -12, v: .5 + Math.random() * 1.1,
+      r: 2 + Math.random() * 4, p: Math.random() * 6.28, sw: .3 + Math.random() * .8, t: TINTS[(Math.random() * TINTS.length) | 0]};
+  }
   function size() {
     w = c.width = innerWidth; h = c.height = innerHeight;
-    stars = Array.from({length: Math.min(220, Math.floor(w * h / 7000))}, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + .2,
-      p: Math.random() * 6.28, s: Math.random() * .02 + .005
+    stars = Array.from({length: Math.min(320, Math.floor(w * h / 4500))}, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .3,
+      p: Math.random() * 6.28, s: Math.random() * .03 + .008, t: TINTS[(Math.random() * TINTS.length) | 0]
     }));
+    glitter = Array.from({length: Math.min(55, Math.floor(w / 12))}, () => newGlitter(true));
+  }
+  function star4(cx, cy, r) {
+    x.beginPath(); x.moveTo(cx, cy - r);
+    x.quadraticCurveTo(cx, cy, cx + r, cy); x.quadraticCurveTo(cx, cy, cx, cy + r);
+    x.quadraticCurveTo(cx, cy, cx - r, cy); x.quadraticCurveTo(cx, cy, cx, cy - r); x.fill();
   }
   function draw() {
     x.clearRect(0, 0, w, h);
     stars.forEach(s => {
-      s.p += s.s;
-      x.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p));
-      x.fillStyle = '#f4dba3';
+      s.p += s.s; x.globalAlpha = .4 + .6 * Math.abs(Math.sin(s.p)); x.fillStyle = s.t;
       x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.28); x.fill();
     });
+    glitter.forEach((g, i) => {
+      if (!reduce) { g.y += g.v; g.p += .03; g.x += Math.sin(g.p) * g.sw; }
+      if (g.y > h + 12) glitter[i] = newGlitter(false);
+      x.globalAlpha = .55 + .45 * Math.abs(Math.sin(g.p * 1.7)); x.fillStyle = g.t;
+      x.shadowColor = '#ffd77a'; x.shadowBlur = 10; star4(g.x, g.y, g.r); x.shadowBlur = 0;
+    });
     if (!reduce) {
-      if (!shoot && Math.random() < .004) shoot = {x: Math.random() * w * .8, y: Math.random() * h * .4, vx: 6 + Math.random() * 4, vy: 3 + Math.random() * 2, l: 1};
-      if (shoot) {
-        x.globalAlpha = shoot.l; x.strokeStyle = '#f4dba3'; x.lineWidth = 1.6;
-        x.beginPath(); x.moveTo(shoot.x, shoot.y); x.lineTo(shoot.x - shoot.vx * 9, shoot.y - shoot.vy * 9); x.stroke();
-        shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.l -= .012;
-        if (shoot.l <= 0) shoot = null;
-      }
+      if (meteors.length < 3 && Math.random() < .02) meteors.push({x: Math.random() * w, y: -10 + Math.random() * h * .3, vx: 5 + Math.random() * 5, vy: 3 + Math.random() * 3, l: 1});
+      meteors = meteors.filter(m => {
+        const tx = m.x - m.vx * 12, ty = m.y - m.vy * 12;
+        const gr = x.createLinearGradient(m.x, m.y, tx, ty); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,215,122,0)');
+        x.globalAlpha = m.l; x.strokeStyle = gr; x.lineWidth = 2.4; x.beginPath(); x.moveTo(m.x, m.y); x.lineTo(tx, ty); x.stroke();
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(m.x, m.y, 2.2, 0, 6.28); x.fill();
+        m.x += m.vx; m.y += m.vy; m.l -= .008; return m.l > 0 && m.x < w + 40 && m.y < h + 40;
+      });
       requestAnimationFrame(draw);
     }
   }
