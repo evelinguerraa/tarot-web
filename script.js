@@ -42,29 +42,18 @@ const RESULTS = {
   camino:   ['Lectura de tarot completa','Una mirada amplia sobre amor, trabajo y camino personal.'],
   anio:     ['Lectura anual','Un mapa de los próximos meses para que los recibas con más claridad.'],
   duelo:    ['Sesión de mediumnidad','Un momento de respeto y contención para quien extraña a alguien que partió.'],
-  audio:    ['Lectura por audio','Envías tu consulta y recibes tu lectura en audio, para escuchar a tu ritmo.'],
 };
 const quiz = document.getElementById('quiz');
 let topic = null;
 function quizStep1() {
   topic = null;
-  quiz.innerHTML = '<p class="step">Pregunta 1 de 2</p><p class="q">¿Qué te trae por aquí?</p><div class="opts"></div>';
+  quiz.innerHTML = '<p class="step">Una pregunta</p><p class="q">¿Qué te trae por aquí?</p><div class="opts"></div>';
   const box = quiz.querySelector('.opts');
   TOPICS.forEach(([label, key]) => {
     const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
-    b.onclick = () => { topic = key; key === 'duelo' ? quizResult('duelo') : quizStep2(); };
+    b.onclick = () => quizResult(key);
     box.appendChild(b);
   });
-}
-function quizStep2() {
-  quiz.innerHTML = '<p class="step">Pregunta 2 de 2</p><p class="q">¿Cómo prefieres recibir tu consulta?</p><div class="opts"></div><button class="link" id="q-back">← Volver</button>';
-  const box = quiz.querySelector('.opts');
-  [['En vivo, conversando','vivo'],['Por audio, a mi ritmo','audio']].forEach(([label, mode]) => {
-    const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
-    b.onclick = () => quizResult(mode === 'audio' ? 'audio' : topic);
-    box.appendChild(b);
-  });
-  document.getElementById('q-back').onclick = quizStep1;
 }
 function quizResult(key) {
   const [name, why] = RESULTS[key];
@@ -92,7 +81,7 @@ document.getElementById('booking').addEventListener('submit', e => {
   err.textContent = '';
   const lines = [
     `Hola, soy ${v('f-name')}. Quiero reservar: ${v('f-service')}.`,
-    `Modalidad: ${v('f-mode')}.`,
+    'Modalidad: videollamada.',
     v('f-when') && `Horario preferido: ${v('f-when')}.`,
     v('f-msg') && `Contexto: ${v('f-msg')}`,
   ].filter(Boolean).join('\n');
